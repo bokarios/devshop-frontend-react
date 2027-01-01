@@ -10,7 +10,7 @@ const FeaturedProducts = () => {
     const res = await repositories.product.featuredAPi()
 
     if (res.status === 200) {
-      setProducts(res.data)
+      setProducts(res.data.products)
     }
   }
 

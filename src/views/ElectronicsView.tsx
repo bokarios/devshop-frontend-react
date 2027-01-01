@@ -8,43 +8,38 @@ import {
 } from "@heroicons/react/24/outline"
 // import PriceFilter from "../components/PriceFilter"
 import ListComponent from "../components/ListComponent"
+import categories from "../categories"
+import PaginationComponent from "../components/PaginationComponent"
 
 const ElectronicsView = () => {
   const [products, setProducts] = useState<ProductType[]>([])
-  const currentPage = 1
-  const perPage = 6
+  const [currentPage, setCurrentPage] = useState(1)
+  const perPage = 9
   const [sort, setSort] = useState("new first")
   const [sortDropdown, setSortDropdown] = useState(false)
 
-  const categories = [
-    { id: 1, name: "Electronics", productsCount: 6 },
-    { id: 2, name: "Men's Clothing", productsCount: 4 },
-    { id: 3, name: "Women's Clothing", productsCount: 6 },
-    { id: 4, name: "Jewelery", productsCount: 4 },
-  ]
-
   async function getProducts() {
-    const res = await repositories.product.categoryProducts(sort, "electronics")
+    const res = await repositories.product.categoryProducts(sort, "laptops")
 
     if (res.status === 200) {
-      setProducts(res.data)
+      setProducts(res.data.products)
     }
   }
 
-  // const paginate = (num: number) => {
-  //   setCurrentPage(num)
-  // }
+  const paginate = (num: number) => {
+    setCurrentPage(num)
+  }
 
-  // const prevPage = () => {
-  //   if (currentPage !== 1) {
-  //     setCurrentPage(currentPage - 1)
-  //   }
-  // }
-  // const nextPage = () => {
-  //   if (currentPage !== Math.ceil(products.length / perPage)) {
-  //     setCurrentPage(currentPage + 1)
-  //   }
-  // }
+  const prevPage = () => {
+    if (currentPage !== 1) {
+      setCurrentPage(currentPage - 1)
+    }
+  }
+  const nextPage = () => {
+    if (currentPage !== Math.ceil(products.length / perPage)) {
+      setCurrentPage(currentPage + 1)
+    }
+  }
 
   const toggleSort = () => {
     setSortDropdown(!sortDropdown)
@@ -83,17 +78,9 @@ const ElectronicsView = () => {
                 />
               </button>
             </div>
-            {/* <div className="mb-12">
-							<PriceFilter />
-						</div> */}
             <ListComponent title="Categories" items={categories} />
           </div>
           <div className="w-full bg-white px-8 py-6 md:px-28 md:py-16">
-            <div className="mb-8 flex items-center gap-1">
-              <h6 className="font-normal text-gray-500">Home</h6>
-              <h6 className="font-normal text-gray-500">/</h6>
-              <h6 className="font-normal text-gray-500">Electronics</h6>
-            </div>
             <div className="mb-16 flex items-center justify-between">
               <h4 className="text-lg font-normal text-gray-800">
                 {`${indexOfFirstProduct + 1} to ${
@@ -133,6 +120,16 @@ const ElectronicsView = () => {
               </button>
             </div>
             <ProductsGrid products={currentProducts} />
+            {products.length > perPage && (
+              <PaginationComponent
+                perPage={perPage}
+                total={products.length}
+                current={currentPage}
+                paginate={paginate}
+                prevPage={prevPage}
+                nextPage={nextPage}
+              />
+            )}
           </div>
         </div>
       </div>

@@ -15,23 +15,23 @@ function NavigationBar() {
     },
     {
       id: 2,
-      name: "men's clothing",
-      route: "/men-clothing",
+      name: "men's Shirts",
+      route: "/mens-shirts",
     },
     {
       id: 3,
-      name: "women's clothing",
-      route: "/women-clothing",
+      name: "women's dresses",
+      route: "/womens-dresses",
     },
     {
       id: 4,
-      name: "jewelery",
-      route: "/jewelery",
+      name: "Sunglasses",
+      route: "/sunglasses",
     },
     {
       id: 5,
-      name: "electronics",
-      route: "/electronics",
+      name: "laptops",
+      route: "/laptops",
     },
   ]
 
