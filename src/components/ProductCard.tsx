@@ -16,7 +16,7 @@ const ProductCard = ({ product }: PropsType) => {
       <Link to={`/product/${product.id + "-" + createSlug()}`}>
         <figure className="border-0.5 mb-4 w-full border-gray-300 p-4">
           <img
-            src={product.image}
+            src={product.images[0]}
             alt={product.title}
             className="aspect-square w-full object-contain saturate-[0.9] md:w-[75%]"
           />
@@ -31,16 +31,13 @@ const ProductCard = ({ product }: PropsType) => {
           : product.title}
       </h1>
       <h4 className="mb-1 text-sm font-normal tracking-wide text-gray-500/80">
-        {product.category}
+        {product.brand}
       </h4>
       <h3 className="mb-2 text-[15px] font-bold text-gray-800">
         ${product.price.toFixed(2)}
       </h3>
       <div className="flex items-center gap-2">
-        <StarRating rate={Math.ceil(product.rating.rate)} />
-        <div className="text-xs font-normal text-gray-600">
-          ({product.rating.count})
-        </div>
+        <StarRating rate={Math.floor(product.rating)} />
       </div>
     </div>
   )

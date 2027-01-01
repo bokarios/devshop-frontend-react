@@ -1,7 +1,9 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { ProductType } from "../types"
 import RelatedProducts from "./RelatedProducts"
 import ButtonComponent from "./ButtonComponent"
+import ReviewsSection from "./ReviewsSection"
 
 interface PropsType {
   product: ProductType
@@ -9,6 +11,11 @@ interface PropsType {
 
 function ProductDetails({ product }: PropsType) {
   const [activeTab, setActiveTab] = useState<number>(0)
+  const [reviewCount, setReviewCount] = useState(product.reviews?.length ?? 0)
+
+  useEffect(() => {
+    setReviewCount(product.reviews?.length ?? 0)
+  }, [product])
 
   const switchTab = (n: number) => setActiveTab(n)
 
@@ -16,7 +23,11 @@ function ProductDetails({ product }: PropsType) {
     <>
       <div className="mx-auto w-full max-w-[1440px] px-8 pb-20 pt-16 md:px-28">
         <div className="mb-6 flex gap-2 text-gray-400 md:text-lg">
-          <h5>Home</h5>
+          <h5>
+            <Link to="/" className="hover:text-gray-700">
+              Home
+            </Link>
+          </h5>
           <h5>/</h5>
           <h5>{product?.category}</h5>
         </div>
@@ -24,7 +35,7 @@ function ProductDetails({ product }: PropsType) {
           <div className="w-full md:w-1/2">
             <div className="mb-5 flex aspect-square w-full items-start justify-center overflow-hidden">
               <img
-                src={product.image}
+                src={product.images[0]}
                 alt={product.title}
                 className="ease w-[60%] object-contain brightness-[98%] transition-transform duration-300 hover:scale-[1.2]"
               />
@@ -73,11 +84,11 @@ function ProductDetails({ product }: PropsType) {
             </h6>
             <h6
               className={`cursor-pointer border-t-[3px] pt-2 font-semibold text-gray-500  ${
-                activeTab === 2 ? "border-t-gray-700" : "border-t-transparent"
+                activeTab === 1 ? "border-t-gray-700" : "border-t-transparent"
               }`}
-              onClick={() => switchTab(2)}
+              onClick={() => switchTab(1)}
             >
-              Reviews (0)
+              Reviews ({reviewCount})
             </h6>
           </div>
           <div className="mt-8">
@@ -87,48 +98,11 @@ function ProductDetails({ product }: PropsType) {
               </h4>
               <p className="font-normal text-gray-600">{product.description}</p>
             </div>
-            <div className={`${activeTab === 2 ? "block" : "hidden"}`}>
-              <h5 className="mb-5 font-normal text-gray-600">
-                There are no reviews yet.
-              </h5>
-              <div className="w-full rounded-sm border border-gray-200 p-6">
-                <h3 className="mb-1 text-lg font-normal text-gray-800">
-                  Be the first to review "{product.title}"
-                </h3>
-                <p className="mb-5 text-sm text-gray-600">
-                  Your email address will not be published. Required fields are
-                  marked *
-                </p>
-                <div className="mb-4 flex items-center">
-                  <h6 className="text-lg text-gray-800">Your rating *</h6>
-                </div>
-                <div className="mb-4">
-                  <h6 className="mb-1 text-lg text-gray-800">Your review *</h6>
-                  <textarea
-                    rows={3}
-                    className="w-full resize-none rounded-sm border border-gray-200 bg-white p-4 focus:outline-none"
-                  ></textarea>
-                </div>
-                <div className="mb-4 flex flex-col gap-5 md:flex-row">
-                  <div className="w-full md:w-1/2">
-                    <h6 className="mb-1 text-lg text-gray-800">Name *</h6>
-                    <input
-                      type="text"
-                      className="h-10 w-full rounded-sm border border-gray-200 bg-white px-4 focus:outline-none"
-                    />
-                  </div>
-                  <div className="w-full md:w-1/2">
-                    <h6 className="mb-1 text-lg text-gray-800">Email *</h6>
-                    <input
-                      type="email"
-                      className="h-10 w-full rounded-sm border border-gray-200 bg-white px-4 focus:outline-none"
-                    />
-                  </div>
-                </div>
-                <button className="ease h-10 bg-[#0084d6] px-6 text-sm font-bold uppercase text-white transition-colors duration-300 hover:bg-[#0075be]">
-                  post
-                </button>
-              </div>
+            <div className={`${activeTab === 1 ? "block" : "hidden"}`}>
+              <ReviewsSection
+                product={product}
+                onReviewAdded={() => setReviewCount((count) => count + 1)}
+              />
             </div>
           </div>
         </div>

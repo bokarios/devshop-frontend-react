@@ -102,8 +102,7 @@ function FooterComponent() {
       <div className="mx-auto w-full max-w-[1440px] px-8 md:px-28">
         <div className="flex items-center justify-center text-center lg:text-left">
           <h5 className="font-light text-gray-700">
-            Copyright © 2023 - {new Date().getUTCFullYear()} DevShop. Powered
-            by
+            Copyright © {new Date().getUTCFullYear()} DevShop. Powered by
             <a
               href="https://github.com/bokarios"
               target="_blank"
