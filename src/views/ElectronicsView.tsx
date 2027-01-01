@@ -6,7 +6,6 @@ import {
   ChevronRightIcon,
   ChevronUpDownIcon,
 } from "@heroicons/react/24/outline"
-// import PriceFilter from "../components/PriceFilter"
 import ListComponent from "../components/ListComponent"
 import categories from "../categories"
 import PaginationComponent from "../components/PaginationComponent"
